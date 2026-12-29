@@ -99,7 +99,7 @@ function b64buf(b){var s=atob(b),n=s.length,u=new Uint8Array(n);for(var i=0;i<n;
     return clip;
   }
   var loader=new THREE.GLTFLoader();
-  loader.load('runner.glb',function(gltf){
+  loader.load('sentinel.glb',function(gltf){
     var root=gltf.scene;
     var box=new THREE.Box3().setFromObject(root);
     var size=new THREE.Vector3(); box.getSize(size);
@@ -155,6 +155,7 @@ function b64buf(b){var s=atob(b),n=s.length,u=new Uint8Array(n);for(var i=0;i<n;
   document.getElementById('bjump').addEventListener('click',function(){
     if(A.jump && !jumping){ jumping=true; if(current) current.stop(); A.jump.reset(); A.jump.play(); }
   });
+  window.VIEWER={camera:camera,controls:controls,get mixer(){return mixer;},get clips(){return A;}};
   requestAnimationFrame(tick);
 })();
 </script>
