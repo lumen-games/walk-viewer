@@ -99,7 +99,7 @@ function b64buf(b){var s=atob(b),n=s.length,u=new Uint8Array(n);for(var i=0;i<n;
     return clip;
   }
   var loader=new THREE.GLTFLoader();
-  loader.load('wanderer.glb',function(gltf){
+  loader.load('pilgrim.glb',function(gltf){
     var root=gltf.scene;
     var box=new THREE.Box3().setFromObject(root);
     var size=new THREE.Vector3(); box.getSize(size);
