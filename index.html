@@ -99,7 +99,7 @@ function b64buf(b){var s=atob(b),n=s.length,u=new Uint8Array(n);for(var i=0;i<n;
     return clip;
   }
   var loader=new THREE.GLTFLoader();
-  loader.load('sentinel.glb',function(gltf){
+  loader.load('wanderer.glb',function(gltf){
     var root=gltf.scene;
     var box=new THREE.Box3().setFromObject(root);
     var size=new THREE.Vector3(); box.getSize(size);
@@ -134,7 +134,7 @@ function b64buf(b){var s=atob(b),n=s.length,u=new Uint8Array(n);for(var i=0;i<n;
       });
     }
     msg.style.display='none';
-  },function(err){ msg.textContent='model failed to load'; console.error(err); });
+  },null,function(err){ msg.textContent='model failed to load'; console.error(err); });
   function resize(){
     var w=window.innerWidth,h=window.innerHeight;
     renderer.setSize(w,h,false);
